@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Golazo Store · Camisetas de fútbol (demo)</title>
+  <meta name="description" content="Tienda demo de camisetas de fútbol: catálogo, personalización con nombre y dorsal, carrito y checkout simulado.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚽</text></svg>">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="demo-bar">Sitio de demostración · Equipos ficticios · No se realizan cobros reales</div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="logo" aria-label="Golazo Store, inicio">
+        <span class="logo-ball">⚽</span><span class="logo-text">Golazo<b>Store</b></span>
+      </a>
+      <div class="search">
+        <input id="search" type="search" placeholder="Buscar equipo o temporada…" aria-label="Buscar camisetas" autocomplete="off">
+      </div>
+      <button id="cartBtn" class="cart-btn" aria-label="Abrir carrito">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM5.2 4l.4 2H21l-2.2 8.2a2 2 0 0 1-1.9 1.5H8.4a2 2 0 0 1-2-1.6L4.4 4.6 4 3H1V1h4.6Z"/></svg>
+        <span class="cart-label">Carrito</span>
+        <span id="cartCount" class="badge">0</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <p class="eyebrow">Temporada 2026/27</p>
+        <h1>Viste los colores de tu equipo</h1>
+        <p class="lead">Camisetas de clubes, selecciones y ediciones retro. Personalízalas con tu nombre y dorsal favorito.</p>
+        <div class="hero-cta">
+          <a href="#catalogo" class="btn btn-accent">Ver catálogo</a>
+          <span class="coupon-hint">Cupón <b>GOLAZO10</b> · 10% de descuento</span>
+        </div>
+        <ul class="perks">
+          <li>🚚 Envío gratis desde $250.000</li>
+          <li>🔁 Cambios hasta 30 días</li>
+          <li>✍️ Estampado personalizado</li>
+        </ul>
+      </div>
+      <div class="hero-art" id="heroArt" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <main id="catalogo" class="container catalog">
+    <div class="catalog-head">
+      <h2>Catálogo</h2>
+      <p id="resultInfo" class="muted"></p>
+    </div>
+
+    <div class="toolbar">
+      <div class="chips" id="chips"></div>
+      <div class="toolbar-right">
+        <label class="price-filter">
+          <span>Hasta <strong id="priceLabel"></strong></span>
+          <input type="range" id="priceRange" min="150000" max="300000" step="10000" value="300000" aria-label="Precio máximo">
+        </label>
+        <select id="sort" aria-label="Ordenar">
+          <option value="rel">Destacados</option>
+          <option value="asc">Precio: menor a mayor</option>
+          <option value="desc">Precio: mayor a menor</option>
+          <option value="rating">Mejor valorados</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="grid" class="grid"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="logo-text">Golazo<b>Store</b></p>
+        <p class="muted">Proyecto demo. Equipos, escudos y diseños ficticios creados con SVG.</p>
+      </div>
+      <form id="newsletter" class="newsletter">
+        <label for="nlEmail">Recibe novedades y lanzamientos</label>
+        <div class="nl-row">
+          <input id="nlEmail" type="email" placeholder="tu@correo.com" required>
+          <button class="btn btn-accent" type="submit">Suscribirme</button>
+        </div>
+      </form>
+    </div>
+  </footer>
+
+  <!-- Ficha de producto -->
+  <div class="overlay" id="productModal" hidden>
+    <div class="modal modal-lg" role="dialog" aria-modal="true" aria-label="Detalle de producto">
+      <button class="icon-btn modal-close" data-close aria-label="Cerrar">×</button>
+      <div id="productBody"></div>
+    </div>
+  </div>
+
+  <!-- Carrito -->
+  <div class="overlay overlay-right" id="cartOverlay" hidden>
+    <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+      <header class="drawer-head">
+        <h2 id="cartTitle">Tu carrito</h2>
+        <button class="icon-btn" data-close aria-label="Cerrar carrito">×</button>
+      </header>
+      <div id="shipProgress" class="ship-progress"></div>
+      <div id="cartItems" class="drawer-items"></div>
+      <footer id="cartFoot" class="drawer-foot"></footer>
+    </aside>
+  </div>
+
+  <!-- Checkout -->
+  <div class="overlay" id="checkoutModal" hidden>
+    <div class="modal modal-lg" role="dialog" aria-modal="true" aria-label="Finalizar compra">
+      <button class="icon-btn modal-close" data-close aria-label="Cerrar">×</button>
+      <div id="checkoutBody"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
