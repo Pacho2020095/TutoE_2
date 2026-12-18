@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Golazo · Camisetas de fútbol (demo)</title>
+  <meta name="description" content="Tienda demo de camisetas de fútbol: catálogo, personalización con nombre y dorsal, carrito y checkout simulado.">
+  <meta name="theme-color" content="#FF3D00">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23FF3D00'/><text x='50' y='78' font-family='Impact,Arial Black,sans-serif' font-size='80' text-anchor='middle'>G</text></svg>">
+  <link rel="preload" href="fonts/Anton-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <p class="demo-bar">Sitio de demostración — equipos ficticios — no se realizan cobros reales</p>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#" class="wordmark" aria-label="Golazo, inicio">GOLAZO</a>
+      <label class="search">
+        <span class="sr-only">Buscar camisetas</span>
+        <input id="search" type="search" placeholder="Buscar equipo o temporada" autocomplete="off">
+      </label>
+      <button id="cartBtn" class="cart-btn" aria-label="Abrir carrito">
+        <span class="cart-label">Carrito</span>
+        <span id="cartCount" class="badge">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="cover" aria-labelledby="coverTitle">
+      <p class="cover-issue">Temporada 2026/27 <span>Edición n.º 01</span></p>
+      <h1 id="coverTitle" class="cover-title">
+        <span>Viste</span>
+        <span>los colores</span>
+      </h1>
+      <figure class="cover-art" id="heroArt" aria-hidden="true"></figure>
+      <div class="cover-foot">
+        <p class="cover-dek">Clubes, selecciones y retro. Con tu nombre y tu dorsal en la espalda.</p>
+        <p class="caption cover-caption">Fig. 1 — Selección Cóndor, local Mundial, con nombre y dorsal (+$25.000).</p>
+        <a href="#catalogo" class="btn btn-ink">Ver catálogo <span aria-hidden="true">→</span></a>
+      </div>
+      <p class="stamp cover-stamp">Cupón <b>GOLAZO10</b><br>10 % menos</p>
+    </section>
+
+    <div class="strip" aria-label="Condiciones">
+      <span>Envío gratis desde $250.000</span>
+      <span>Cambios hasta 30 días</span>
+      <span>Estampado personalizado</span>
+    </div>
+
+    <section id="catalogo" class="catalog" aria-labelledby="catalogTitle">
+      <div class="catalog-head">
+        <h2 id="catalogTitle" class="catalog-title">Catálogo</h2>
+        <p id="resultInfo" class="catalog-count" aria-live="polite"></p>
+      </div>
+
+      <div class="toolbar">
+        <div class="chips" id="chips" role="group" aria-label="Categoría"></div>
+        <div class="toolbar-right">
+          <label class="price-filter">
+            <span>Hasta <strong id="priceLabel"></strong></span>
+            <input type="range" id="priceRange" min="150000" max="300000" step="10000" value="300000" aria-label="Precio máximo">
+          </label>
+          <label class="sort">
+            <span class="sr-only">Ordenar</span>
+            <select id="sort">
+              <option value="rel">Destacados</option>
+              <option value="asc">Precio: menor a mayor</option>
+              <option value="desc">Precio: mayor a menor</option>
+              <option value="name">Equipo: A–Z</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div id="grid" class="grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-mark" aria-hidden="true">GOLAZO</p>
+    <div class="footer-inner">
+      <p class="caption">Proyecto demo. Equipos, escudos y diseños ficticios dibujados en SVG.</p>
+      <form id="newsletter" class="newsletter">
+        <label for="nlEmail">Lanzamientos y reediciones, al correo</label>
+        <div class="nl-row">
+          <input id="nlEmail" type="email" placeholder="tu@correo.com" required>
+          <button class="btn btn-ink" type="submit">Suscribirme</button>
+        </div>
+      </form>
+    </div>
+  </footer>
+
+  <!-- Ficha de producto -->
+  <div class="overlay" id="productModal" hidden>
+    <div class="modal modal-lg" role="dialog" aria-modal="true" aria-label="Detalle de producto">
+      <button class="icon-btn modal-close" data-close aria-label="Cerrar">×</button>
+      <div id="productBody"></div>
+    </div>
+  </div>
+
+  <!-- Carrito -->
+  <div class="overlay overlay-right" id="cartOverlay" hidden>
+    <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+      <header class="drawer-head">
+        <h2 id="cartTitle">Tu carrito</h2>
+        <button class="icon-btn" data-close aria-label="Cerrar carrito">×</button>
+      </header>
+      <div id="shipProgress" class="ship-progress"></div>
+      <div id="cartItems" class="drawer-items"></div>
+      <footer id="cartFoot" class="drawer-foot"></footer>
+    </aside>
+  </div>
+
+  <!-- Checkout -->
+  <div class="overlay" id="checkoutModal" hidden>
+    <div class="modal modal-lg" role="dialog" aria-modal="true" aria-label="Finalizar compra">
+      <button class="icon-btn modal-close" data-close aria-label="Cerrar">×</button>
+      <div id="checkoutBody"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
