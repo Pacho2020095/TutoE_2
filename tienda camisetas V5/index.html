@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Golazo × GitHub · Camisetas de fútbol (demo V5, en GitHub Pages)</title>
+  <meta name="description" content="Tienda demo de camisetas de fútbol: catálogo, personalización con nombre y dorsal, carrito y checkout simulado.">
+  <meta name="theme-color" content="#FF3D00">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Golazo × GitHub · tienda demo de camisetas">
+  <meta property="og:description" content="Demo educativa publicada con GitHub Pages: catálogo, camisetas con nombre y dorsal, carrito y pago simulado.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23FF3D00'/><text x='50' y='78' font-family='Impact,Arial Black,sans-serif' font-size='80' text-anchor='middle'>G</text></svg>">
+  <link rel="preload" href="fonts/Anton-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <p class="demo-bar"><b>V5 · En vivo en GitHub Pages</b> — demo educativa, sin relación oficial con GitHub — equipos ficticios — no se realizan cobros reales</p>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#" class="wordmark" aria-label="Golazo por GitHub, inicio">GOLAZO<span class="wm-x" aria-hidden="true">×</span><span class="wm-collab">GitHub</span></a>
+      <label class="search">
+        <span class="sr-only">Buscar camisetas</span>
+        <input id="search" type="search" placeholder="Buscar equipo o temporada" autocomplete="off">
+      </label>
+      <button id="cartBtn" class="cart-btn" aria-label="Abrir carrito">
+        <span class="cart-label">Carrito</span>
+        <span id="cartCount" class="badge">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="cover" aria-labelledby="coverTitle">
+      <p class="cover-issue">Temporada 2026/27 <span class="issue-collab"><i class="live-dot" aria-hidden="true"></i>En vivo · GitHub Pages</span> <span>Edición n.º 05</span></p>
+      <h1 id="coverTitle" class="cover-title">
+        <span>Viste</span>
+        <span>los colores</span>
+      </h1>
+      <figure class="cover-art" id="heroArt" aria-hidden="true"></figure>
+      <div class="cover-foot">
+        <p class="cover-dek">Clubes, selecciones y retro. Con tu nombre y tu dorsal en la espalda.</p>
+        <p class="caption cover-caption">Fig. 1 — Commit FC, edición Golazo × GitHub, con nombre y dorsal (+$25.000).</p>
+        <a href="#catalogo" class="btn btn-ink">Ver catálogo <span aria-hidden="true">→</span></a>
+      </div>
+      <p class="stamp cover-stamp">Cupón <b>GOLAZO10</b><br>10 % menos</p>
+
+      <!-- Sello de la colaboración (V4; en V5 dice "en vivo") (dibujo propio; no usa el logo de GitHub) -->
+      <div class="collab-seal" role="img" aria-label="Sello: Golazo por GitHub, en vivo en GitHub Pages">
+        <svg class="seal-ring" viewBox="0 0 200 200" aria-hidden="true">
+          <defs><path id="sealPath" d="M100 100 m-74 0 a74 74 0 1 1 148 0 a74 74 0 1 1 -148 0"/></defs>
+          <circle cx="100" cy="100" r="97" fill="#0d1117"/>
+          <circle cx="100" cy="100" r="58" fill="none" stroke="#2da44e" stroke-width="3"/>
+          <text font-family="Anton, Impact, sans-serif" font-size="19" letter-spacing="3.2" fill="#ffffff">
+            <textPath href="#sealPath" textLength="462" lengthAdjust="spacing">GOLAZO × GITHUB · EN VIVO EN GITHUB PAGES · </textPath>
+          </text>
+        </svg>
+        <svg class="seal-core" viewBox="0 0 200 200" aria-hidden="true">
+          <g fill="none" stroke="#2da44e" stroke-width="7" stroke-linecap="round">
+            <path d="M84 66 V134"/>
+            <path d="M84 116 C84 96 118 104 118 82"/>
+          </g>
+          <circle cx="84" cy="62" r="9" fill="#0d1117" stroke="#ffffff" stroke-width="5"/>
+          <circle cx="84" cy="138" r="9" fill="#0d1117" stroke="#ffffff" stroke-width="5"/>
+          <circle cx="118" cy="74" r="9" fill="#2da44e" stroke="#ffffff" stroke-width="5"/>
+        </svg>
+      </div>
+    </section>
+
+    <div class="strip" aria-label="Condiciones">
+      <span class="strip-git">En vivo con GitHub Pages · se actualiza con cada push</span>
+      <span>Envío gratis desde $250.000</span>
+      <span>Cambios hasta 30 días</span>
+      <span>Estampado personalizado</span>
+    </div>
+
+    <!-- El historial del proyecto, contado como un "git log" (V4). En V5, con enlaces a cada versión -->
+    <section id="historial" class="gitlog" aria-labelledby="gitlogTitle">
+      <div class="gitlog-head">
+        <h2 id="gitlogTitle" class="gitlog-title">Historial</h2>
+        <p class="gitlog-cmd"><span aria-hidden="true">$</span> git log --oneline</p>
+      </div>
+      <ol class="commits" reversed>
+        <li class="commit is-head">
+          <span class="commit-ref">HEAD → main · v5</span>
+          <h3>En vivo con GitHub Pages</h3>
+          <p>La tienda ya está en internet. Cada push a main actualiza esta página sola.</p>
+          <span class="commit-here">Estás aquí</span>
+        </li>
+        <li class="commit">
+          <span class="commit-ref">v4</span>
+          <h3>Golazo × GitHub</h3>
+          <p>El proyecto pasa a versionarse con Git y a subirse con GitHub Desktop.</p>
+          <a class="commit-link" href="../tienda%20camisetas%20V4/index.html">Ver la v4 <span aria-hidden="true">→</span></a>
+        </li>
+        <li class="commit">
+          <span class="commit-ref">v3</span>
+          <h3>Rediseño «Grada / fanzine»</h3>
+          <p>Nueva identidad: tipografía condensada, colores planos y portada de revista.</p>
+          <a class="commit-link" href="../tienda%20camisetas%20V3/index.html">Ver la v3 <span aria-hidden="true">→</span></a>
+        </li>
+        <li class="commit">
+          <span class="commit-ref">v2</span>
+          <h3>Chat y panel del operador</h3>
+          <p>Un servidor local (GolazoStore.exe) añade chat y código QR para la red de casa.</p>
+          <span class="commit-off">Solo con el .exe: es un servidor</span>
+        </li>
+        <li class="commit">
+          <span class="commit-ref">v1</span>
+          <h3>Primera tienda</h3>
+          <p>Catálogo, nombre y dorsal, carrito y pago simulado. Solo HTML, CSS y JavaScript.</p>
+          <a class="commit-link" href="../tienda%20camisetas%20V1/index.html">Ver la v1 <span aria-hidden="true">→</span></a>
+        </li>
+      </ol>
+    </section>
+
+    <section id="catalogo" class="catalog" aria-labelledby="catalogTitle">
+      <div class="catalog-head">
+        <h2 id="catalogTitle" class="catalog-title">Catálogo</h2>
+        <p id="resultInfo" class="catalog-count" aria-live="polite"></p>
+      </div>
+
+      <div class="toolbar">
+        <div class="chips" id="chips" role="group" aria-label="Categoría"></div>
+        <div class="toolbar-right">
+          <label class="price-filter">
+            <span>Hasta <strong id="priceLabel"></strong></span>
+            <input type="range" id="priceRange" min="150000" max="300000" step="10000" value="300000" aria-label="Precio máximo">
+          </label>
+          <label class="sort">
+            <span class="sr-only">Ordenar</span>
+            <select id="sort">
+              <option value="rel">Destacados</option>
+              <option value="asc">Precio: menor a mayor</option>
+              <option value="desc">Precio: mayor a menor</option>
+              <option value="name">Equipo: A–Z</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div id="grid" class="grid"></div>
+    </section>
+    <!-- V5: compartir la tienda con un código QR de la dirección pública -->
+    <section id="compartir" class="share" aria-labelledby="shareTitle">
+      <div class="share-text">
+        <h2 id="shareTitle" class="share-title">Llévala en el bolsillo</h2>
+        <p class="share-dek">Escanea el código con la cámara del celular para abrir la tienda.</p>
+        <p class="share-note">En la v2, el código QR solo funcionaba en la Wi-Fi de casa, porque la tienda vivía en tu computador. Ahora está en internet, así que funciona desde cualquier lugar.</p>
+        <div class="share-url">
+          <code id="shareUrl"></code>
+          <button id="copyUrl" class="btn btn-ink btn-sm" type="button">Copiar enlace</button>
+        </div>
+      </div>
+      <figure class="share-qr" id="shareQr"></figure>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-mark" aria-hidden="true">GOLAZO</p>
+    <p class="footer-collab">× GitHub · en vivo V5</p>
+    <div class="footer-inner">
+      <p class="caption">Proyecto demo. Equipos, escudos y diseños ficticios dibujados en SVG. «Golazo × GitHub» es una colaboración imaginaria con fines educativos: GitHub no participa ni patrocina este sitio.</p>
+      <form id="newsletter" class="newsletter">
+        <label for="nlEmail">Lanzamientos y reediciones, al correo</label>
+        <div class="nl-row">
+          <input id="nlEmail" type="email" placeholder="tu@correo.com" required>
+          <button class="btn btn-ink" type="submit">Suscribirme</button>
+        </div>
+      </form>
+    </div>
+  </footer>
+
+  <!-- Ficha de producto -->
+  <div class="overlay" id="productModal" hidden>
+    <div class="modal modal-lg" role="dialog" aria-modal="true" aria-label="Detalle de producto">
+      <button class="icon-btn modal-close" data-close aria-label="Cerrar">×</button>
+      <div id="productBody"></div>
+    </div>
+  </div>
+
+  <!-- Carrito -->
+  <div class="overlay overlay-right" id="cartOverlay" hidden>
+    <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+      <header class="drawer-head">
+        <h2 id="cartTitle">Tu carrito</h2>
+        <button class="icon-btn" data-close aria-label="Cerrar carrito">×</button>
+      </header>
+      <div id="shipProgress" class="ship-progress"></div>
+      <div id="cartItems" class="drawer-items"></div>
+      <footer id="cartFoot" class="drawer-foot"></footer>
+    </aside>
+  </div>
+
+  <!-- Checkout -->
+  <div class="overlay" id="checkoutModal" hidden>
+    <div class="modal modal-lg" role="dialog" aria-modal="true" aria-label="Finalizar compra">
+      <button class="icon-btn modal-close" data-close aria-label="Cerrar">×</button>
+      <div id="checkoutBody"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/qr.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
